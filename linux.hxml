@@ -1,0 +1,11 @@
+# Class Path Settings
+-cp src
+-main Main
+
+# Defines
+-D analyzer-optimize
+
+# Ouput
+--cpp output
+--cmd cd output
+--cmd ./Main

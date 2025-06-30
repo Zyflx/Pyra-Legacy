@@ -1,0 +1,2 @@
+cd ..
+haxe linux.hxml
