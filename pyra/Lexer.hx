@@ -18,13 +18,14 @@ class Lexer {
 
 	/**
 	 * Regex which signifies any number between 0 and 9.
+	 * Also supports hex codes, binary, and leading + or -
 	 */
-	private static final NUMBER_REGEX: EReg = ~/[0-9]/;
+	private static final NUMBER_REGEX: EReg = ~/^[+-]?(?:0x[0-9a-fA-F]+|0b[01]+|\d+|\d*\.\d+)$/;
 
 	/**
 	 * Regex which signifies the letters of the alphabet.
 	 */
-	private static final LETTER_REGEX: EReg = ~/[a-zA-Z]/;
+	private static final LETTER_REGEX: EReg = ~/^[a-ZA-Z]$/;
 
 	/**
 	 * Creates a new lexer.
