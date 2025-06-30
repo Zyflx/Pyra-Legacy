@@ -25,7 +25,7 @@ class Lexer {
 	/**
 	 * Regex which signifies the letters of the alphabet.
 	 */
-	private static final LETTER_REGEX: EReg = ~/^[a-ZA-Z]$/;
+	private static final LETTER_REGEX: EReg = ~/^[a-zA-Z]$/;
 
 	/**
 	 * Creates a new lexer.
