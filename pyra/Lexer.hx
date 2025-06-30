@@ -1,5 +1,7 @@
 package;
 
+import error.Error;
+import error.Position;
 import Token.TokenType;
 
 /**
@@ -41,15 +43,15 @@ class Lexer {
 		// Stop the tokenization process if there are no characters.
 		if(characters.length == 0) return tokens;
 
-		var pos: Int = 0;
-		var character: String = characters[pos];
+		final pos: Position = new Position();
+		var character: String = characters[pos.index];
 
 		/**
 		 * Advances to the next character.
 		 */
 		function next():Void {
-			pos++;
-			character = characters[pos];
+			pos.increment(character);
+			character = characters[pos.index];
 		}
 
 		/**
@@ -64,7 +66,7 @@ class Lexer {
 		}
 
 		// make sure the position doesnt exceed the characters list size
-		while(pos < characters.length) {
+		while(pos.index < characters.length) {
 			switch(character) {
 				case '+', '-', '*', '/': // Operators
 					tokenizeCharacter(TokenType.OPERATOR(character));
@@ -88,7 +90,7 @@ class Lexer {
 						// as we've already reached the end of the number
 						tokenizeCharacter(TokenType.NUMBER, Std.parseFloat(num), false);
 					} else { // Could not tokenize character, it is invalid.
-						Sys.println('Invalid Character: $character');
+						throw new Error(ErrorType.INVALID_CHARACTER, {file: 'file', line: pos.line, pos: pos.index, text: 'Invalid Character: $character'});
 						break;
 					}
 			}
