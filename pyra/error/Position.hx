@@ -21,7 +21,7 @@ class Position {
     public function new():Void {}
 
     /**
-     * Increments the position.
+     * Increments the position and line number (if able to).
      * @param char
      */
     public function increment(char: String):Void {

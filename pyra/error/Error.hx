@@ -4,8 +4,8 @@ package error;
  * Enum which denotes error types.
  */
 enum ErrorType {
-    INVALID_CHARACTER;
-    SYNTAX;
+    INVALID_CHARACTER_ERROR;
+    SYNTAX_ERROR;
 }
 
 /**

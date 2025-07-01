@@ -91,7 +91,7 @@ class Lexer {
 						// as we've already reached the end of the number
 						tokenizeCharacter(TokenType.NUMBER, Std.parseFloat(num), false);
 					} else { // Could not tokenize character, it is invalid.
-						throw new Error(ErrorType.INVALID_CHARACTER, {file: 'file', line: pos.line, pos: pos.index, text: 'Invalid Character: $character'});
+						throw new Error(ErrorType.INVALID_CHARACTER_ERROR, {file: 'file', line: pos.line, pos: pos.index, text: 'Invalid Character \'$character\''});
 						break;
 					}
 			}
