@@ -10,8 +10,8 @@ enum TokenType {
 	FUNCTION;
 	EQUALS;
 	NUMBER;
-	L_PARENTH;
-	R_PARENTH;
+	L_PAREN;
+	R_PAREN;
 }
 
 /**
@@ -27,14 +27,14 @@ class Token {
 	/**
 	 * The value of this token.
 	 */
-	public var value: Dynamic;
+	public var value: String;
 
 	/**
 	 * Creates a new token.
 	 * @param type 
 	 * @param value 
 	 */
-	public function new(type: TokenType, value: Dynamic = null):Void {
+	public function new(type: TokenType, value: String = null):Void {
 		this.type = type;
 		this.value = value;
 	}
@@ -44,6 +44,6 @@ class Token {
 	 * @return String
 	 */
 	inline public function toString():String {
-		return 'Token(Type: $type${value != null ? ', Value: $value' : ''})';
+		return 'Token(Type: $type${value != '' ? ', Value: $value' : ''})';
 	}
 }

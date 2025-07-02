@@ -61,7 +61,7 @@ class Lexer {
 		 * @param value 
 		 * @param advance 
 		 */
-		function tokenizeCharacter(type: TokenType, value: Dynamic = null, advance: Bool = true):Void {
+		function tokenizeCharacter(type: TokenType, value: String = '', advance: Bool = true):Void {
 			tokens.push(new Token(type, value));
 			if(advance) next();
 		}
@@ -70,11 +70,11 @@ class Lexer {
 		while(pos.index < characters.length) {
 			switch(character) {
 				case '+', '-', '*', '/': // Operators
-					tokenizeCharacter(TokenType.OPERATOR(character));
+					tokenizeCharacter(TokenType.OPERATOR(character), character);
 				case '(': // Left parenthesis
-					tokenizeCharacter(TokenType.L_PARENTH);
+					tokenizeCharacter(TokenType.L_PAREN, character);
 				case ')': // Right parenthesis
-					tokenizeCharacter(TokenType.R_PARENTH);
+					tokenizeCharacter(TokenType.R_PAREN, character);
 				default:
 					if(whitespace(character)) { // Skip whitespace characters
 						next();
@@ -89,7 +89,7 @@ class Lexer {
 
 						// There is no need to move to the next character after tokenization here
 						// as we've already reached the end of the number
-						tokenizeCharacter(TokenType.NUMBER, Std.parseFloat(num), false);
+						tokenizeCharacter(TokenType.NUMBER, num, false);
 					} else { // Could not tokenize character, it is invalid.
 						throw new Error(ErrorType.INVALID_CHARACTER_ERROR, {file: 'file', line: pos.line, pos: pos.index, text: 'Invalid Character \'$character\''});
 						break;
