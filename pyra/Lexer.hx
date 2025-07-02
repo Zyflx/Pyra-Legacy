@@ -69,7 +69,7 @@ class Lexer {
 		// make sure the position doesnt exceed the characters list size
 		while(pos.index < characters.length) {
 			switch(character) {
-				case '+', '-', '*', '/': // Operators
+				case '+', '-', '*', '/', '%': // Operators
 					tokenizeCharacter(TokenType.OPERATOR(character), character);
 				case '(': // Left parenthesis
 					tokenizeCharacter(TokenType.L_PAREN, character);
@@ -97,6 +97,8 @@ class Lexer {
 			}
 		}
 
+		// We've reached the end of the code which is known as "End of File" or EOF for short.
+		tokens.push(new Token(TokenType.EOF));
 		return tokens;
 	}
 

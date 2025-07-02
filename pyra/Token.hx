@@ -4,6 +4,7 @@ package;
  * Enum which denotes the different type of tokens.
  */
 enum TokenType {
+	EOF;
 	VAR;
 	IDENTIFIER;
 	OPERATOR(op: String);
@@ -34,7 +35,7 @@ class Token {
 	 * @param type 
 	 * @param value 
 	 */
-	public function new(type: TokenType, value: String = null):Void {
+	public function new(type: TokenType, value: String = ''):Void {
 		this.type = type;
 		this.value = value;
 	}
